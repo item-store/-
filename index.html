@@ -36,6 +36,11 @@ input{width:100%;padding:12px;border-radius:9px;border:1px solid rgba(157,78,221
 .nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#140829;border-top:1px solid var(--line)}
 .nav button{flex:1;padding:10px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
 .nav button.active{background:rgba(123,44,191,.35);color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.overlay[hidden]{display:none}
+.dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;max-width:340px;text-align:center}
+.codebox{font-size:26px;font-weight:800;color:var(--gold);letter-spacing:2px;background:#0f0621;border:1px solid rgba(157,78,221,.4);border-radius:9px;padding:14px;margin:12px 0;word-break:break-all}
+.btn.ghost{background:transparent;border:1px solid var(--line);margin-top:10px}
 </style>
 </head>
 <body>
@@ -53,7 +58,6 @@ input{width:100%;padding:12px;border-radius:9px;border:1px solid rgba(157,78,221
     <button class="btn" id="buyBtn">কিনুন</button>
     <p class="status" id="buyMsg"></p>
     <p class="muted" id="stockText"></p>
-    <div id="myCodes"></div>
   </div>
 </main>
 
@@ -67,17 +71,29 @@ input{width:100%;padding:12px;border-radius:9px;border:1px solid rgba(157,78,221
   </div>
 </section>
 
-<section id="earn" class="page">
+<section id="orders" class="page">
   <div class="box">
-    <h2>আর্ন কয়েন</h2>
-    <p class="muted">শীঘ্রই আসছে।</p>
+    <h2>মাই অর্ডার</h2>
+    <p class="muted" id="noOrders">এখনও কোনো অর্ডার নেই।</p>
+    <div id="myCodes"></div>
   </div>
 </section>
+
+<div id="modal" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h2>কেনা সফল হয়েছে!</h2>
+    <p class="muted">আপনার কোড</p>
+    <div class="codebox" id="modalCode"></div>
+    <button class="btn" id="modalCopy">কপি</button>
+    <button class="btn ghost" id="modalCancel">ক্যান্সেল</button>
+    <p class="muted">কোডটি মাই অর্ডারেও সেভ থাকবে।</p>
+  </div>
+</div>
 
 <nav class="nav">
   <button id="nav-home" class="active">হোম</button>
   <button id="nav-redeem">রিডিম</button>
-  <button id="nav-earn">আর্ন কয়েন</button>
+  <button id="nav-orders">মাই অর্ডার</button>
 </nav>
 
 <script type="module">
@@ -94,20 +110,23 @@ const db = getFirestore(initializeApp({
 }));
 const stockRef = doc(db, 'shop', 'stock');
 
-// রিডিম কোড (কয়েন পাওয়ার জন্য)
 const CODES = ['GG4827','GG1953','GG7316','GG2680','GG9041','GG5574','GG3128','GG8462','GG6039','GG1795'];
 const CODE_VALUE = 1000;
 const OWNER_CODE = 'OWNER9999';
 const OWNER_VALUE = 1000000;
 const PRICE = 10;
 
-let coins = 0, used = [], given = [], remaining = null, busy = false;
+let coins = 0, used = [], orders = [], remaining = null, busy = false;
 try {
   coins = parseInt(localStorage.getItem('coins') || '0', 10) || 0;
   used = JSON.parse(localStorage.getItem('usedCodes') || '[]');
   if (!Array.isArray(used)) used = [];
-  given = JSON.parse(localStorage.getItem('givenCodes') || '[]');
-  if (!Array.isArray(given)) given = [];
+  orders = JSON.parse(localStorage.getItem('orders') || '[]');
+  if (!Array.isArray(orders)) orders = [];
+  if (!orders.length) {
+    const old = JSON.parse(localStorage.getItem('givenCodes') || '[]');
+    if (Array.isArray(old)) orders = old.map(c => ({ code: c, t: null }));
+  }
 } catch (e) {}
 
 function bn(n){ return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
@@ -115,23 +134,24 @@ function save(){
   try {
     localStorage.setItem('coins', String(coins));
     localStorage.setItem('usedCodes', JSON.stringify(used));
-    localStorage.setItem('givenCodes', JSON.stringify(given));
+    localStorage.setItem('orders', JSON.stringify(orders));
   } catch (e) {}
 }
 function render(){ document.getElementById('coinText').textContent = bn(coins) + ' কয়েন'; }
 function say(id, text, color){ const el = document.getElementById(id); el.style.color = color; el.textContent = text; }
 function openTab(name){
-  ['home','redeem','earn'].forEach(t => {
+  ['home','redeem','orders'].forEach(t => {
     document.getElementById(t).classList.toggle('active', t === name);
     document.getElementById('nav-' + t).classList.toggle('active', t === name);
   });
 }
 document.getElementById('nav-home').onclick = () => openTab('home');
 document.getElementById('nav-redeem').onclick = () => openTab('redeem');
-document.getElementById('nav-earn').onclick = () => openTab('earn');
+document.getElementById('nav-orders').onclick = () => openTab('orders');
 
 function copyText(t, btn){
-  const done = () => { btn.textContent = 'কপি হয়েছে'; setTimeout(() => { btn.textContent = 'কপি'; }, 1500); };
+  const label = btn.textContent;
+  const done = () => { btn.textContent = 'কপি হয়েছে'; setTimeout(() => { btn.textContent = label; }, 1500); };
   const fallback = () => {
     const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
     try { document.execCommand('copy'); done(); } catch (e) {}
@@ -139,24 +159,31 @@ function copyText(t, btn){
   };
   try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
 }
+function fmt(t){
+  if (!t) return 'আগের অর্ডার';
+  try { return new Date(t).toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }
+  catch (e) { return new Date(t).toLocaleString(); }
+}
 
-function renderStock(){
-  const st = document.getElementById('stockText');
-  st.textContent = remaining === null ? 'স্টক দেখা যাচ্ছে না' : (remaining ? 'স্টকে আছে: ' + bn(remaining) + 'টি কোড' : 'স্টক আউট');
+function renderOrders(){
   const box = document.getElementById('myCodes');
   box.textContent = '';
-  if (given.length) {
-    const h = document.createElement('p'); h.className = 'muted'; h.textContent = 'আপনার কোড'; box.appendChild(h);
-  }
-  given.forEach(c => {
+  document.getElementById('noOrders').style.display = orders.length ? 'none' : 'block';
+  orders.slice().reverse().forEach(o => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f0621;border:1px solid rgba(157,78,221,.4);border-radius:9px;padding:10px 12px;margin-top:8px';
-    const t = document.createElement('span'); t.textContent = c; t.style.cssText = 'font-weight:700;color:#ffd60a;letter-spacing:1px';
+    const left = document.createElement('div');
+    const c = document.createElement('div'); c.textContent = o.code; c.style.cssText = 'font-weight:700;color:#ffd60a;letter-spacing:1px';
+    const tm = document.createElement('div'); tm.textContent = fmt(o.t); tm.style.cssText = 'font-size:12px;color:#b8a8d8;margin-top:3px';
+    left.appendChild(c); left.appendChild(tm);
     const b = document.createElement('button'); b.textContent = 'কপি';
     b.style.cssText = 'border:none;border-radius:7px;background:#7b2cbf;color:#fff;font-weight:700;padding:7px 14px;cursor:pointer';
-    b.onclick = () => copyText(c, b);
-    row.appendChild(t); row.appendChild(b); box.appendChild(row);
+    b.onclick = () => copyText(o.code, b);
+    row.appendChild(left); row.appendChild(b); box.appendChild(row);
   });
+}
+function renderStock(){
+  document.getElementById('stockText').textContent = remaining === null ? 'স্টক দেখা যাচ্ছে না' : (remaining ? 'স্টকে আছে: ' + bn(remaining) + 'টি কোড' : 'স্টক আউট');
 }
 async function loadStock(){
   try {
@@ -165,6 +192,15 @@ async function loadStock(){
   } catch (e) { remaining = null; }
   renderStock();
 }
+
+const modal = document.getElementById('modal');
+function showModal(code){
+  document.getElementById('modalCode').textContent = code;
+  document.getElementById('modalCopy').onclick = e => copyText(code, e.currentTarget);
+  modal.hidden = false;
+}
+document.getElementById('modalCancel').onclick = () => { modal.hidden = true; };
+modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
 
 document.getElementById('buyBtn').onclick = async () => {
   if (busy) return;
@@ -183,8 +219,9 @@ document.getElementById('buyBtn').onclick = async () => {
     if (!code) {
       say('buyMsg', 'স্টক আউট। সব কোড শেষ হয়ে গেছে।', 'var(--err)');
     } else {
-      coins -= PRICE; given.push(code); save(); render();
-      say('buyMsg', 'কেনা সফল হয়েছে! আপনার কোড নিচে আছে।', 'var(--ok)');
+      coins -= PRICE; orders.push({ code, t: Date.now() }); save(); render(); renderOrders();
+      say('buyMsg', '', 'var(--ok)');
+      showModal(code);
     }
   } catch (e) {
     say('buyMsg', 'কোড আনা যায়নি। আবার চেষ্টা করুন।', 'var(--err)');
@@ -206,6 +243,7 @@ document.getElementById('redeemBtn').onclick = () => {
 };
 
 render();
+renderOrders();
 renderStock();
 loadStock();
 </script>
