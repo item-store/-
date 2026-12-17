@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPDATE — Guild Glory Bot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #0d1117;
+      color: #f0f6fc;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #58a6ff;
+    }
+
+    .coin-box {
+      background: #1f2937;
+      border: 1px solid #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #238636;
+      border-color: #2ea043;
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #1f6feb 0%, #8957e5 100%);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .banner img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    .banner h1 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: #8b949e;
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #238636;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #2ea043;
+    }
+
+    .btn-copy {
+      background: #1f6feb;
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #f0f6fc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #58a6ff;
+    }
+
+    .btn-redeem {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #1f6feb;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 18px;
+    }
+
+    .msg.ok {
+      color: #3fb950;
+    }
+
+    .msg.err {
+      color: #f85149;
+    }
+
+    .code-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #0d1117;
+      border: 1px dashed #58a6ff;
+      display: none;
+    }
+
+    .code-box.show {
+      display: block;
+    }
+
+    .code-label {
+      font-size: 12px;
+      color: #8b949e;
+      margin-bottom: 4px;
+    }
+
+    .code-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #58a6ff;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">UPDATE</div>
+      <div class="coin-box">🪙 <span id="coinCount">0</span> কয়েন</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="home">হোম</button>
+      <button class="tab-btn" data-tab="redeem">রিডিম কোড</button>
+    </div>
+
+    <!-- হোম ট্যাব -->
+    <div id="home" class="panel active">
+      <div class="banner">
+        <img src="guild.png" alt="Guild Glory Bot" onerror="this.style.display='none'" />
+        <div>
+          <h1>GUILD GLORY BOT</h1>
+          <p>দ্রুত গিল্ড গ্লোরি সার্ভিস ও রিডিম সুবিধা</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Guild Bot</div>
+        <div class="card-sub">কয়েন ব্যবহার করে আপনার ইউনিক কোড সংগ্রহ করুন</div>
+        <div class="price-row">
+          <span>প্রয়োজনীয় ব্যালেন্স:</span>
+          <span class="price">৫০ কয়েন</span>
+        </div>
+        <button class="btn btn-primary" id="buyBtn">৫০ কয়েনে নিন</button>
+
+        <div class="code-box" id="resultBox">
+          <div class="code-label">আপনার কোড:</div>
+          <div class="code-value" id="generatedCode"></div>
+          <button class="btn btn-copy" id="copyBtn">কোড কপি করুন</button>
+        </div>
+
+        <div class="msg" id="homeMsg"></div>
+      </div>
+    </div>
+
+    <!-- রিডিম ট্যাব -->
+    <div id="redeem" class="panel">
+      <div class="card">
+        <div class="card-title">রিডিম কোড ব্যবহার করুন</div>
+        <div class="card-sub">সঠিক কোড দিলে অ্যাকাউন্টে ১০০ কয়েন যোগ হবে (প্রতিটি কোড একবারই ব্যবহারযোগ্য)</div>
+        <div class="input-row">
+          <input type="text" id="redeemInput" placeholder="কোড লিখুন (যেমন: 101101)" />
+          <button class="btn-redeem" id="redeemBtn">রিডিম</button>
+        </div>
+        <div class="msg" id="redeemMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      coins: "update_site_coins_v1",
+      usedRedeem: "update_site_used_redeem_v1",
+      lastCode: "update_site_last_guild_code_v1"
+    };
+
+    const VALID_100_CODES = [
+      "101101",
+      "101102",
+      "101103",
+      "101104",
+      "101105",
+      "100101",
+      "100102",
+      "100103",
+      "100104",
+      "100100"
+    ];
+
+    const GUILD_BOT_COST = 50;
+    const REDEEM_REWARD = 100;
+
+    function getCoins() {
+      const val = parseInt(localStorage.getItem(STORAGE_KEYS.coins), 10);
+      return Number.isNaN(val) ? 0 : val;
+    }
+
+    function setCoins(val) {
+      const safeVal = Math.max(0, val);
+      localStorage.setItem(STORAGE_KEYS.coins, String(safeVal));
+      document.getElementById("coinCount").textContent = safeVal;
+    }
+
+    function getUsedRedeemCodes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.usedRedeem);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUsedRedeemCodes(list) {
+      localStorage.setItem(STORAGE_KEYS.usedRedeem, JSON.stringify(list));
+    }
+
+    function generateGuildCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let randomPart = "";
+      for (let i = 0; i < 8; i++) {
+        randomPart += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return "GLORY-" + randomPart;
+    }
+
+    function showLastSavedCode() {
+      const savedCode = localStorage.getItem(STORAGE_KEYS.lastCode);
+      if (savedCode) {
+        document.getElementById("generatedCode").textContent = savedCode;
+        document.getElementById("resultBox").classList.add("show");
+      }
+    }
+
+    // ট্যাব পরিবর্তন
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ৫০ কয়েনে Guild Bot কোড নেওয়া
+    document.getElementById("buyBtn").addEventListener("click", () => {
+      const homeMsg = document.getElementById("homeMsg");
+      const currentCoins = getCoins();
+
+      if (currentCoins < GUILD_BOT_COST) {
+        homeMsg.className = "msg err";
+        homeMsg.textContent = `পর্যাপ্ত কয়েন নেই! Guild Bot নিতে ${GUILD_BOT_COST} কয়েন প্রয়োজন।`;
+        return;
+      }
+
+      const newCoins = currentCoins - GUILD_BOT_COST;
+      setCoins(newCoins);
+
+      const newCode = generateGuildCode();
+      localStorage.setItem(STORAGE_KEYS.lastCode, newCode);
+
+      document.getElementById("generatedCode").textContent = newCode;
+      document.getElementById("resultBox").classList.add("show");
+
+      homeMsg.className = "msg ok";
+      homeMsg.textContent = `সফল! ${GUILD_BOT_COST} কয়েন কাটা হয়েছে। নিচে আপনার কোড দেওয়া হলো।`;
+    });
+
+    // কোড কপি করা
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const codeText = document.getElementById("generatedCode").textContent.trim();
+      const homeMsg = document.getElementById("homeMsg");
+      if (!codeText) return;
+
+      try {
+        await navigator.clipboard.writeText(codeText);
+        homeMsg.className = "msg ok";
+        homeMsg.textContent = "কোড ক্লিপবোর্ডে কপি করা হয়েছে!";
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = codeText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        homeMsg.className = "msg ok";
+        homeMsg.textContent = "কোড কপি করা হয়েছে!";
+      }
+    });
+
+    // রিডিম কোড যাচাই
+    document.getElementById("redeemBtn").addEventListener("click", () => {
+      const input = document.getElementById("redeemInput");
+      const redeemMsg = document.getElementById("redeemMsg");
+      const code = input.value.trim();
+
+      if (!code) {
+        redeemMsg.className = "msg err";
+        redeemMsg.textContent = "অনুগ্রহ করে একটি রিডিম কোড লিখুন।";
+        return;
+      }
+
+      if (!VALID_100_CODES.includes(code)) {
+        redeemMsg.className = "msg err";
+        redeemMsg.textContent = "এই রিডিম কোডটি সঠিক নয়।";
+        return;
+      }
+
+      const usedCodes = getUsedRedeemCodes();
+      if (usedCodes.includes(code)) {
+        redeemMsg.className = "msg err";
+        redeemMsg.textContent = "এই কোডটি ইতিমধ্যে ব্যবহার করা হয়েছে।";
+        return;
+      }
+
+      usedCodes.push(code);
+      saveUsedRedeemCodes(usedCodes);
+      setCoins(getCoins() + REDEEM_REWARD);
+      input.value = "";
+
+      redeemMsg.className = "msg ok";
+      redeemMsg.textContent = `অভিনন্দন! আপনার অ্যাকাউন্টে ${REDEEM_REWARD} কয়েন যোগ হয়েছে।`;
+    });
+
+    // ইনিশিয়াল লোড
+    setCoins(getCoins());
+    showLastSavedCode();
+  </script>
+</body>
+</html>
