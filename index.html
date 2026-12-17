@@ -9,14 +9,14 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
       background: #090612;
       color: #f4f1ff;
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 80px;
     }
 
     .topbar {
@@ -26,7 +26,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 12px 16px;
       background: rgba(18, 11, 34, 0.95);
       border-bottom: 1px solid rgba(168, 85, 247, 0.25);
       backdrop-filter: blur(8px);
@@ -39,29 +39,28 @@
     }
 
     .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       background: linear-gradient(135deg, #7e22ce, #4f46e5);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       color: #fff;
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.5px;
     }
 
     .coin-pill {
       background: #1f1338;
       border: 1px solid #7e22ce;
       color: #facc15;
-      padding: 7px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 13px;
@@ -70,110 +69,68 @@
     .container {
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
     }
 
     .card {
       background: #140c26;
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     }
 
     .product-img-wrap {
       width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      background: #0d071a;
-      border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.2);
     }
 
     .product-img-wrap img {
       display: block;
       width: 100%;
-      max-height: 280px;
+      max-height: 240px;
       object-fit: cover;
     }
 
     .product-title {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .product-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 14px;
+      margin-bottom: 6px;
     }
 
     .price-text {
       color: #facc15;
       font-weight: 700;
-    }
-
-    .stock-text {
-      color: #c4b5fd;
-      font-weight: 600;
+      display: block;
+      margin-bottom: 12px;
+      font-size: 15px;
     }
 
     .btn {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 10px;
+      padding: 12px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      color: #fff;
+      background: linear-gradient(90deg, #7e22ce, #6d28d9);
     }
 
     .btn:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #7e22ce, #6d28d9);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #241642;
-      color: #ede9fe;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-    }
-
-    .btn-bonus {
-      margin-top: 10px;
-      background: #1b1133;
-      color: #fde047;
-      border: 1px dashed rgba(250, 204, 21, 0.45);
-      font-size: 14px;
-      padding: 11px 14px;
-    }
-
-    .btn-small {
-      width: auto;
-      padding: 8px 11px;
-      font-size: 12px;
-      border-radius: 10px;
     }
 
     .status-msg {
       margin-top: 10px;
       font-size: 13px;
-      min-height: 18px;
-      color: #fda4af;
+      color: #fca5a5;
     }
 
     .status-msg.ok {
@@ -182,8 +139,8 @@
 
     .active-code-box {
       margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
+      padding: 12px;
+      border-radius: 12px;
       background: #1d1038;
       border: 1px solid #a855f7;
     }
@@ -198,38 +155,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       background: #0e071c;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
     }
 
     .code-value {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
+      font-family: monospace;
+      font-size: 15px;
       font-weight: 800;
       color: #fde047;
-      word-break: break-all;
     }
 
-    .code-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+    .btn-small {
+      width: auto;
+      padding: 6px 12px;
+      font-size: 12px;
+      background: #3b0764;
     }
 
     .section-title {
       font-size: 16px;
       font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .input-group {
@@ -240,109 +189,12 @@
     input[type="text"] {
       flex: 1;
       background: #0d071a;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 10px;
+      padding: 10px;
       color: #fff;
       font-size: 14px;
       outline: none;
-    }
-
-    input[type="text"]:focus {
-      border-color: #a855f7;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 6px;
-      margin: 10px 0 12px;
-      flex-wrap: wrap;
-    }
-
-    .filter-chip {
-      background: #1d1136;
-      color: #c4b5fd;
-      border: 1px solid rgba(167, 139, 250, 0.25);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: #7e22ce;
-      color: #ffffff;
-      border-color: #a855f7;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .history-item {
-      background: #0d071a;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .history-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .history-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: #fde047;
-      font-size: 14px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .badge-unused {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .badge-used {
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-
-    .history-time {
-      font-size: 12px;
-      color: #a1a1aa;
-      margin-top: 4px;
-    }
-
-    .item-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .empty-text {
-      color: #a1a1aa;
-      font-size: 14px;
-      text-align: center;
-      padding: 16px 8px;
     }
 
     .bottom-nav {
@@ -350,35 +202,33 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(18, 11, 34, 0.97);
-      border-top: 1px solid rgba(168, 85, 247, 0.28);
+      background: rgba(18, 11, 34, 0.95);
+      border-top: 1px solid rgba(168, 85, 247, 0.25);
+      padding: 8px 16px;
       backdrop-filter: blur(8px);
-      z-index: 30;
     }
 
     .bottom-nav-inner {
       max-width: 480px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 10px;
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .nav-btn {
       background: transparent;
-      border: none;
-      color: #a1a1aa;
-      padding: 8px 6px;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: #c4b5fd;
+      padding: 10px;
       border-radius: 10px;
-      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .nav-btn.active {
-      background: #28174b;
-      color: #ffffff;
+      background: #7e22ce;
+      color: #fff;
     }
 
     .hidden {
@@ -399,73 +249,107 @@
     <section id="tab-home">
       <div class="card">
         <div class="product-img-wrap">
-          <img
-            src="guild.png"
-            alt="ফ্রি ফায়ার গিল্ড বট"
-            onerror="this.style.display='none';"
-          />
+          <img src="guild.png" alt="ফ্রি ফায়ার গিল্ড বট" onerror="this.style.display='none';" />
         </div>
         <div class="product-title">ফ্রি ফায়ার গিল্ড বট</div>
-        <div class="product-meta">
-          <span class="price-text">৪ কয়েন</span>
-          <span class="stock-text" id="stockDisplay">স্টক: ০টি</span>
-        </div>
+        <span class="price-text">৪ কয়েন</span>
 
-        <button class="btn btn-primary" id="buyBtn" onclick="buyGuildBot()">
-          ৪ কয়েনে কিনুন
-        </button>
-
-        <button class="btn btn-bonus" id="bonusBtn" onclick="claimBonusCoins()">
-          বোনাস +১০ কয়েন নিন
-        </button>
-
+        <button class="btn" id="buyBtn" onclick="buyGuildBot()">৪ কয়েনে কিনুন</button>
         <div class="status-msg" id="buyStatus"></div>
 
         <div class="active-code-box hidden" id="activeCodeBox">
-          <div class="active-code-label">আপনার নতুন কোড</div>
+          <div class="active-code-label">আপনার কোড</div>
           <div class="code-row">
             <span class="code-value" id="activeCodeValue"></span>
-            <button class="btn btn-secondary btn-small" onclick="copyText(currentShownCode, 'কপি হয়েছে!')">
-              কপি
-            </button>
+            <button class="btn btn-small" onclick="copyCode()">কপি</button>
           </div>
-          <div class="code-actions">
-            <button class="btn btn-secondary btn-small" style="flex:1;" onclick="dismissActiveCode()">
-              হাইড / ডিসমিস করুন
-            </button>
-          </div>
+          <button class="btn btn-small" onclick="dismissCode()">হাইড করুন</button>
         </div>
       </div>
     </section>
 
     <section id="tab-redeem" class="hidden">
       <div class="card">
-        <div class="section-title">রিডিম কোড ব্যবহার করুন</div>
+        <div class="section-title">রিডিম কোড</div>
         <div class="input-group">
-          <input
-            type="text"
-            id="redeemInput"
-            placeholder="রিডিম কোড লিখুন..."
-            autocomplete="off"
-          />
-          <button class="btn btn-primary btn-small" onclick="redeemCode()">
-            রিডিম
-          </button>
+          <input type="text" id="redeemInput" placeholder="কোড লিখুন..." />
+          <button class="btn" style="width: auto;" onclick="redeemCode()">রিডিম</button>
         </div>
         <div class="status-msg" id="redeemStatus"></div>
       </div>
     </section>
+  </main>
 
-    <section id="tab-orders" class="hidden">
-      <div class="card">
-        <div class="section-header">
-          <div class="section-title">মাই অর্ডার (কোড হিস্ট্রি)</div>
-          <button class="btn btn-secondary btn-small" onclick="clearOrders()">
-            সব মুছুন
-          </button>
-        </div>
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">হোম</button>
+      <button class="nav-btn" id="nav-redeem" onclick="switchTab('redeem')">রিডিম কোড</button>
+    </div>
+  </nav>
 
-        <input
-          type="text"
-          id="orderSearch"
-          placeholder
+  <script>
+    const ITEM_PRICE = 4;
+    let coins = Number(localStorage.getItem("coins") || 0);
+    let stock = ["GB-9011", "GB-9012", "GB-9013"];
+    let currentCode = "";
+
+    function updateCoins(val) {
+      coins = val;
+      localStorage.setItem("coins", coins);
+      document.getElementById("coinDisplay").textContent = `${coins} কয়েন`;
+    }
+
+    function buyGuildBot() {
+      if (stock.length === 0) {
+        document.getElementById("buyStatus").textContent = "স্টক আউট";
+        return;
+      }
+      if (coins < ITEM_PRICE) {
+        document.getElementById("buyStatus").textContent = "পর্যাপ্ত কয়েন নেই";
+        return;
+      }
+
+      currentCode = stock.shift();
+      updateCoins(coins - ITEM_PRICE);
+
+      document.getElementById("activeCodeValue").textContent = currentCode;
+      document.getElementById("activeCodeBox").classList.remove("hidden");
+      document.getElementById("buyStatus").className = "status-msg ok";
+      document.getElementById("buyStatus").textContent = "কেনার পর কোড তৈরি হয়েছে!";
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(currentCode);
+      alert("কপি হয়েছে: " + currentCode);
+    }
+
+    function dismissCode() {
+      document.getElementById("activeCodeBox").classList.add("hidden");
+      document.getElementById("buyStatus").textContent = "";
+    }
+
+    function redeemCode() {
+      const code = document.getElementById("redeemInput").value.trim();
+      const statusEl = document.getElementById("redeemStatus");
+      if (code === "1234") {
+        updateCoins(coins + 10);
+        statusEl.className = "status-msg ok";
+        statusEl.textContent = "+১০ কয়েন যুক্ত হয়েছে!";
+        document.getElementById("redeemInput").value = "";
+      } else {
+        statusEl.className = "status-msg";
+        statusEl.textContent = "ভুল কোড";
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-home").classList.toggle("hidden", tab !== "home");
+      document.getElementById("tab-redeem").classList.toggle("hidden", tab !== "redeem");
+      document.getElementById("nav-home").classList.toggle("active", tab === "home");
+      document.getElementById("nav-redeem").classList.toggle("active", tab === "redeem");
+    }
+
+    updateCoins(coins);
+  </script>
+</body>
+</html>
